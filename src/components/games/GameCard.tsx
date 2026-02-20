@@ -18,8 +18,6 @@ import {
   Favorite as FavoriteIcon,
   FavoriteBorder as FavoriteBorderIcon,
   CalendarToday as CalendarIcon,
-  PlayCircle as PlayIcon,
-  Star as StarIcon,
 } from "@mui/icons-material";
 
 interface GameCardProps {
