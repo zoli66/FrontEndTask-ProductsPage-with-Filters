@@ -14,10 +14,20 @@ import {
 import {
   alpha,
   AppBar,
+  Badge,
+  Box,
+  Button,
   Container,
+  Drawer,
+  IconButton,
   InputBase,
+  List,
+  ListItem,
+  ListItemButton,
+  ListItemText,
   styled,
   Toolbar,
+  Typography,
   useMediaQuery,
   useTheme,
 } from "@mui/material";
@@ -92,8 +102,135 @@ const Header: React.FC = () => {
       <Container maxWidth="xl">
         <Toolbar disableGutters sx={{ justifyContent: "space-between" }}>
           {/* لوگو */}
+          <Typography
+            variant="h6"
+            component="div"
+            sx={{
+              fontWeight: 700,
+              color: "primary.main",
+              cursor: "pointer",
+              display: "flex",
+              alignItems: "center",
+            }}
+            onClick={() => navigate("/")}
+          >
+            🎮 گیم‌شاپ
+          </Typography>
+
+          {/* منوی دسکتاپ */}
+          {!isMobil && (
+            <Box sx={{ display: "flex", gap: 2, mx: 2 }}>
+              {menuItems.map((item) => (
+                <Button
+                  key={item.path}
+                  onClick={() => navigate(item.path)}
+                  color="inherit"
+                >
+                  {item.label}
+                </Button>
+              ))}
+            </Box>
+          )}
+
+          {/* جستجو و سبد خرید */}
+          <Box sx={{ display: "flex", alignItems: "center", gap: 1 }}>
+            {!isMobil && (
+              <Search>
+                <SearchIconWrapper>
+                  <SearchIcon />
+                </SearchIconWrapper>
+                <StyledInputBase
+                  placeholder="جستجو..."
+                  inputProps={{ "aria-label": "search" }}
+                  value={searchValue}
+                  onChange={(e) => setSearchValue(e.target.value)}
+                  onKeyDown={handleSearch}
+                />
+              </Search>
+            )}
+            <IconButton color="inherit" onClick={() => navigate("/cart")}>
+              <Badge badgeContent={3} color="error">
+                <CartIcon />
+              </Badge>
+            </IconButton>
+
+            {/* منوی همبرگری برای موبایل */}
+            {isMobil && (
+              <IconButton
+                color="inherit"
+                onClick={() => setMobileMenuOpen(true)}
+              >
+                <MenuIcon />
+              </IconButton>
+            )}
+          </Box>
         </Toolbar>
       </Container>
+
+      {/* Drawer موبایل */}
+      <Drawer
+        anchor="right"
+        open={mobileMenuOpen}
+        onClose={() => setMobileMenuOpen(false)}
+        slotProps={{
+          paper: {
+            sx: {
+              width: 280,
+            },
+          },
+        }}
+      >
+        <Box sx={{ p: 2 }}>
+          <Box
+            display="flex"
+            justifyContent="space-between"
+            alignItems="center"
+            mb={2}
+          >
+            <Typography variant="h6" color="primary" sx={{ fontWeight: 700 }}>
+              🎮 گیم‌شاپ
+            </Typography>
+            <IconButton onClick={() => setMobileMenuOpen(false)}>
+              <CloseIcon />
+            </IconButton>
+          </Box>
+
+          {/* جستجو در موبایل */}
+          <Box sx={{ mb: 3, width: "100%" }}>
+            <InputBase
+              placeholder="جستجو..."
+              value={searchValue}
+              onChange={(e) => setSearchValue(e.target.value)}
+              onKeyDown={handleSearch}
+              sx={{
+                width: "100%",
+                p: 1,
+                border: 1,
+                borderColor: "divider",
+                borderRadius: 1,
+              }}
+              startAdornment={
+                <SearchIcon sx={{ mr: 1, color: "text.secondary" }} />
+              }
+            />
+          </Box>
+
+          <List>
+            {menuItems.map((item) => (
+              <ListItem key={item.path} disablePadding>
+                <ListItemButton
+                  onClick={() => {
+                    navigate(item.path);
+                    setMobileMenuOpen(false);
+                  }}
+                >
+                  <ListItemText primary={item.label} />
+                </ListItemButton>
+              </ListItem>
+            ))}
+          </List>
+        </Box>
+      </Drawer>
     </AppBar>
   );
 };
