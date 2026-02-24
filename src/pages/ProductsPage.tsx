@@ -171,7 +171,7 @@ const ProductsPage: React.FC = () => {
                 }}
                 size="small"
               />
-              {isMobile && (
+              {!filtersOpen && (
                 <Badge badgeContent={activeFiltersCount} color="primary">
                   <IconButton
                     color="primary"
@@ -298,7 +298,7 @@ const ProductsPage: React.FC = () => {
         }}
       >
         <Box p={2}>
-          <Box
+          {/* <Box
             display="flex"
             justifyContent="space-between"
             alignItems="center"
@@ -308,7 +308,7 @@ const ProductsPage: React.FC = () => {
             <IconButton onClick={() => setFiltersOpen(false)}>
               <CloseIcon />
             </IconButton>
-          </Box>
+          </Box> */}
           <GameFilters onClose={() => setFiltersOpen(false)} />
         </Box>
       </Drawer>

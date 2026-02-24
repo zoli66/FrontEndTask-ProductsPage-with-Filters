@@ -95,6 +95,13 @@ export interface Screenshot {
   image: string;
 }
 
+export interface Trailer {
+  id: number;
+  name: string;
+  preview: string;
+  data: object;
+}
+
 export interface GamesResponse {
   count: number;
   next: string | null;

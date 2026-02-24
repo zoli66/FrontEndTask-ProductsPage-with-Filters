@@ -37,8 +37,8 @@ const Pagination: React.FC<PaginationProps> = ({
         renderItem={(item) => (
           <PaginationItem
             slots={{
-              previous: KeyboardArrowRight,
-              next: KeyboardArrowLeft,
+              previous: KeyboardArrowLeft,
+              next: KeyboardArrowRight,
             }}
             {...item}
           />

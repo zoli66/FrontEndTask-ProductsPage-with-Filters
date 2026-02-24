@@ -3,11 +3,20 @@ import { Provider } from "react-redux";
 import { store } from "./app/store";
 import { LocalizationProvider } from "@mui/x-date-pickers";
 import { AdapterDateFns } from "@mui/x-date-pickers/AdapterDateFns";
-import { faIR } from "@mui/material/locale";
+import { faIR } from "date-fns/locale";
 import { CssBaseline } from "@mui/material";
 import AppRouter from "./routes/AppRouter";
+import createCache from "@emotion/cache";
+import { prefixer } from "stylis";
+import rtlPlugin from "stylis-plugin-rtl";
+import { CacheProvider } from "@emotion/react";
 
 function App() {
+  const cacheRtl = createCache({
+    key: "muirtl",
+    stylisPlugins: [prefixer, rtlPlugin],
+  });
+
   const theme = createTheme({
     direction: "rtl",
     typography: {
@@ -33,14 +42,19 @@ function App() {
   });
 
   return (
-    <Provider store={store}>
-      <ThemeProvider theme={theme}>
-        <LocalizationProvider dateAdapter={AdapterDateFns} adapterLocale={faIR}>
-          <CssBaseline />
-          <AppRouter />
-        </LocalizationProvider>
-      </ThemeProvider>
-    </Provider>
+    <CacheProvider value={cacheRtl}>
+      <Provider store={store}>
+        <ThemeProvider theme={theme}>
+          <LocalizationProvider
+            dateAdapter={AdapterDateFns}
+            adapterLocale={faIR}
+          >
+            <CssBaseline />
+            <AppRouter />
+          </LocalizationProvider>
+        </ThemeProvider>
+      </Provider>
+    </CacheProvider>
   );
 }
 

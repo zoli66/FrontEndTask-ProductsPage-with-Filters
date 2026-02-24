@@ -92,6 +92,7 @@ const GameDetailPage: React.FC = () => {
 
   const { data: similarGames, isLoading: similarLoading } =
     useGetSimilarGamesQuery({ id: gameId }, { skip: !gameId });
+  console.log(similarGames);
 
   const { data: screenShots } = useGetGameScreenshotsQuery(gameId, {
     skip: !gameId,
@@ -257,7 +258,7 @@ const GameDetailPage: React.FC = () => {
             >
               <Box display="flex" alignItems="center">
                 <Rating
-                  value={game.rating}
+                  value={game?.rating ? game.rating / 2 : 0}
                   precision={0.5}
                   readOnly
                   size={isMobile ? "medium" : "large"}
@@ -267,24 +268,26 @@ const GameDetailPage: React.FC = () => {
                   color="textSecondary"
                   sx={{ ml: 1 }}
                 >
-                  ({game.rating.toFixed(1)})
+                  ({game?.rating ? game.rating.toFixed(1) : "0"})
                 </Typography>
               </Box>
 
-              {game.metacritic > 0 && (
-                <Chip
-                  label={`متاکریتیک: ${game.metacritic}`}
-                  color={
-                    game.metacritic >= 75
-                      ? "success"
-                      : game.metacritic >= 50
-                        ? "warning"
-                        : "error"
-                  }
-                  size={isMobile ? "small" : "medium"}
-                  sx={{ fontWeight: "bold" }}
-                />
-              )}
+              {game?.metacritic
+                ? game.metacritic > 0 && (
+                    <Chip
+                      label={`متاکریتیک: ${game.metacritic}`}
+                      color={
+                        game.metacritic >= 75
+                          ? "success"
+                          : game.metacritic >= 50
+                            ? "warning"
+                            : "error"
+                      }
+                      size={isMobile ? "small" : "medium"}
+                      sx={{ fontWeight: "bold" }}
+                    />
+                  )
+                : null}
             </Box>
 
             {/* اطلاعات اصلی */}
@@ -293,7 +296,7 @@ const GameDetailPage: React.FC = () => {
                 <CalendarIcon color="action" />
                 <Typography variant="body1">
                   تاریخ انتشار:{" "}
-                  {game.released
+                  {game?.released
                     ? new Date(game.released).toLocaleDateString("fa-IR")
                     : "نامشخص"}
                 </Typography>
@@ -303,11 +306,11 @@ const GameDetailPage: React.FC = () => {
                 <AccessTimeIcon color="action" />
                 <Typography variant="body1">
                   مدت زمان بازی:{" "}
-                  {game.playtime ? `${game.playtime} ساعت` : "نامشخص"}
+                  {game?.playtime ? `${game.playtime} ساعت` : "نامشخص"}
                 </Typography>
               </Box>
 
-              {game.website && (
+              {game?.website && (
                 <Box display="flex" alignItems="center" gap={2}>
                   <LanguageIcon color="action" />
                   <Link href={game.website} target="_blank" rel="noopener">
@@ -316,7 +319,7 @@ const GameDetailPage: React.FC = () => {
                 </Box>
               )}
 
-              {game.reddit_url && (
+              {game?.reddit_url && (
                 <Box display="flex" alignItems="center" gap={2}>
                   <RedditIcon color="action" />
                   <Link href={game.reddit_url} target="_blank" rel="noopener">
@@ -332,15 +335,21 @@ const GameDetailPage: React.FC = () => {
                 ژانرها
               </Typography>
               <Box display="flex" gap={1} flexWrap="wrap">
-                {game.genres.map((genre) => (
-                  <Chip
-                    key={genre.id}
-                    label={genre.name}
-                    color="primary"
-                    variant="outlined"
-                    size={isMobile ? "small" : "medium"}
-                  />
-                ))}
+                {game?.genres && game.genres.length > 0 ? (
+                  game.genres.map((genre) => (
+                    <Chip
+                      key={genre.id}
+                      label={genre.name}
+                      color="primary"
+                      variant="outlined"
+                      size={isMobile ? "small" : "medium"}
+                    />
+                  ))
+                ) : (
+                  <Typography variant="body2" color="textSecondary">
+                    اطلاعاتی موجود نیست
+                  </Typography>
+                )}
               </Box>
             </Box>
 
@@ -350,15 +359,21 @@ const GameDetailPage: React.FC = () => {
                 پلتفرم های موجود
               </Typography>
               <Box display="flex" gap={1} flexWrap="wrap">
-                {game.platforms.map((platform) => (
-                  <Chip
-                    key={platform.platform.id}
-                    icon={getPlatformIcon(platform.platform.slug)}
-                    label={platform.platform.name}
-                    variant="outlined"
-                    size={isMobile ? "small" : "medium"}
-                  />
-                ))}
+                {game?.platforms && game.platforms.length > 0 ? (
+                  game.platforms.map((platform) => (
+                    <Chip
+                      key={platform.platform.id}
+                      icon={getPlatformIcon(platform.platform.slug)}
+                      label={platform.platform.name}
+                      variant="outlined"
+                      size={isMobile ? "small" : "medium"}
+                    />
+                  ))
+                ) : (
+                  <Typography variant="body2" color="textSecondary">
+                    اطلاعاتی موجود نیست
+                  </Typography>
+                )}
               </Box>
             </Box>
 

@@ -2,6 +2,7 @@ import { BrowserRouter, Navigate, Route, Routes } from "react-router-dom";
 import ProductsPage from "../pages/ProductsPage";
 import GameDetailPage from "../pages/GameDatailPage";
 import Layout from "../components/layout/Layout";
+import HomePage from "../pages/HomePage";
 
 const AppRouter: React.FC = () => {
   return (

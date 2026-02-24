@@ -7,6 +7,7 @@ import type {
   Platform,
   Screenshot,
   Tag,
+  Trailer,
 } from "../../types";
 
 const API_KEY = "05c3ad852f8243beb92cbe14606ebbc4";
@@ -23,7 +24,7 @@ export const gamesApi = createApi({
       query: (params) => ({
         url: "/games",
         params: {
-          Key: API_KEY,
+          key: API_KEY,
           page: params.page || 1,
           page_size: params.page_size || 20,
           search: params.search,
@@ -52,7 +53,7 @@ export const gamesApi = createApi({
     // دریافت جزئیات کامل بازی
     getGameDetails: builder.query<Game, number>({
       query: (id) => ({
-        url: `games/${id}/game-series`,
+        url: `games/${id}`,
         params: {
           key: API_KEY,
         },
@@ -84,7 +85,7 @@ export const gamesApi = createApi({
     }),
 
     // دریافت ویدیوهای بازی
-    getGameTrailers: builder.query<{ results: any[] }, number>({
+    getGameTrailers: builder.query<{ results: Trailer[] }, number>({
       query: (id) => ({
         url: `/games/${id}/movies`,
         params: { key: API_KEY },

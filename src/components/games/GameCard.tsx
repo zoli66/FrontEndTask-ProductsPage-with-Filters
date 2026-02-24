@@ -43,6 +43,9 @@ const GameCard: React.FC<GameCardProps> = ({
     navigate(`/game/${game.id}`);
   };
 
+  {
+    /* حالت لیست */
+  }
   if (viewMode === "list") {
     return (
       <Card sx={{ display: "flex", mb: 2, height: 200 }}>
@@ -52,7 +55,7 @@ const GameCard: React.FC<GameCardProps> = ({
         >
           <CardMedia
             component="img"
-            sx={{ width: 12, objectFit: "cover" }}
+            sx={{ width: "50%", objectFit: "cover" }}
             image={game.background_image || "/placeholder-game.jpg"}
             alt={game.name}
           />
@@ -147,12 +150,7 @@ const GameCard: React.FC<GameCardProps> = ({
             {game.name}
           </Typography>
           <Box display="flex" alignItems="center" mb={1}>
-            <Rating
-              value={game.rating / 2}
-              precision={0.5}
-              readOnly
-              size="small"
-            />
+            <Rating value={game.rating} precision={0.1} readOnly size="small" />
             <Typography variant="body2" color="textSecondary" sx={{ ml: 1 }}>
               ({game.rating})
             </Typography>

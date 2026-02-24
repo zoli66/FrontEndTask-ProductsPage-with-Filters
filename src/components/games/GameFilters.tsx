@@ -97,12 +97,18 @@ const GameFilters: React.FC<GameFiltersProps> = ({ onClose }) => {
     (metacriticRange[0] > 0 || metacriticRange[1] < 100 ? 1 : 0);
 
   return (
-    <Paper elevation={3} sx={{ p: 3, borderRadius: 2 }}>
+    <Paper elevation={3} sx={{ p: 3, borderRadius: 2, pt: 0 }}>
+      {onClose && (
+        <IconButton size="small" onClick={onClose}>
+          <ClearIcon />
+        </IconButton>
+      )}
       <Box
         display="flex"
         justifyContent="space-between"
         alignItems="center"
         mb={2}
+        flexWrap="wrap"
       >
         <Box display="flex" alignItems="center" gap={1}>
           <FilterIcon color="primary" />
@@ -126,11 +132,6 @@ const GameFilters: React.FC<GameFiltersProps> = ({ onClose }) => {
             >
               پاک کردن همه
             </Button>
-          )}
-          {onClose && (
-            <IconButton size="small" onClick={onClose}>
-              <ClearIcon />
-            </IconButton>
           )}
         </Box>
       </Box>
