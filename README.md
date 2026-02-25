@@ -1,7 +1,7 @@
 # 🎮 گیم‌شاپ - فروشگاه اینترنتی بازی‌های ویدیویی
 
-[![React](https://img.shields.io/badge/React-18.2.0-blue.svg)](https://reactjs.org/)
-[![TypeScript](https://img.shields.io/badge/TypeScript-4.9.5-blue.svg)](https://www.typescriptlang.org/)
+[![React](https://img.shields.io/badge/React-19.2.0-blue.svg)](https://reactjs.org/)
+[![TypeScript](https://img.shields.io/badge/TypeScript-5.9.3-blue.svg)](https://www.typescriptlang.org/)
 [![Material-UI](https://img.shields.io/badge/Material--UI-v5-blue.svg)](https://mui.com/)
 
 ## 📖 توضیحات
@@ -59,7 +59,7 @@
 
 ## 🛠️ تکنولوژی‌های استفاده شده
 
-- React 18
+- React 19
 - TypeScript
 - Material UI v5
 - Redux Toolkit (RTK Query)
