@@ -1,73 +1,207 @@
-# React + TypeScript + Vite
+# 🎮 گیم‌شاپ - فروشگاه اینترنتی بازی‌های ویدیویی
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+[![React](https://img.shields.io/badge/React-18.2.0-blue.svg)](https://reactjs.org/)
+[![TypeScript](https://img.shields.io/badge/TypeScript-4.9.5-blue.svg)](https://www.typescriptlang.org/)
+[![Material-UI](https://img.shields.io/badge/Material--UI-v5-blue.svg)](https://mui.com/)
 
-Currently, two official plugins are available:
+## 📖 توضیحات
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) (or [oxc](https://oxc.rs) when used in [rolldown-vite](https://vite.dev/guide/rolldown)) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+یک پروژه فروشگاه اینترنتی بازی‌های ویدیویی با استفاده از React، TypeScript، Material UI و Redux Toolkit که از [API RAWG](https://rawg.io/apidocs) برای دریافت اطلاعات بازی‌ها استفاده می‌کند.
 
-## React Compiler
+## 🚀 ویژگی‌ها
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+### صفحه اصلی
 
-## Expanding the ESLint configuration
+- نمایش محبوب‌ترین بازی‌ها
+- نمایش جدیدترین بازی‌ها
+- بخش ویژگی‌های سایت
+- پلتفرم‌های پشتیبانی شده
+- هدر و فوتر زیبا و ریسپانسیو
 
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
+### صفحه محصولات
 
-```js
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
+- نمایش لیست بازی‌ها با قابلیت صفحه‌بندی
+- جستجوی پیشرفته با debounce
+- فیلترهای متنوع:
+  - ژانر
+  - پلتفرم
+  - تگ‌ها
+  - بازه تاریخ انتشار
+  - محدوده امتیاز متاکریتیک
+- مرتب‌سازی بر اساس:
+  - محبوبیت
+  - تاریخ انتشار
+  - امتیاز متاکریتیک
+  - نام
+- دو حالت نمایش (گرید و لیست)
+- Drawer برای فیلترها در موبایل
 
-      // Remove tseslint.configs.recommended and replace with this
-      tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      tseslint.configs.stylisticTypeChecked,
+### صفحه جزئیات بازی
 
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+- نمایش اطلاعات کامل بازی
+- گالری تصاویر
+- نمایش ویدیوها
+- سیستم مورد نیاز برای پلتفرم‌های مختلف
+- بازی‌های مشابه
+- تب‌های مختلف اطلاعات
+- دکمه‌های اشتراک‌گذاری و علاقه‌مندی
+
+### قابلیت‌های فنی
+
+- 🎨 **Material UI v5** برای رابط کاربری زیبا و ریسپانسیو
+- 📦 **Redux Toolkit** و **RTK Query** برای مدیریت state و درخواست‌های API
+- 📝 **TypeScript** برای تایپ‌سازی قوی
+- 🔄 **RTL** پشتیبانی کامل از زبان فارسی
+- 📱 **طراحی کاملاً ریسپانسیو** برای تمام دستگاه‌ها
+- ⚡ **Vite** برای ساخت سریع و بهینه
+- 🎯 **کش خودکار** با RTK Query
+- 🔍 **Debounce** در جستجو برای کاهش درخواست‌ها
+
+## 🛠️ تکنولوژی‌های استفاده شده
+
+- React 18
+- TypeScript
+- Material UI v5
+- Redux Toolkit (RTK Query)
+- Emotion (برای استایل‌دهی)
+- Vite
+- date-fns (برای مدیریت تاریخ)
+- RAWG API
+
+## 📦 نصب و راه‌اندازی
+
+### پیش‌نیازها
+
+- Node.js (نسخه 16 یا بالاتر)
+- npm یا yarn
+
+### مراحل نصب
+
+1. **کلون کردن پروژه**
+
+   ```bash
+   git clone https://github.com/zoli66/gameshop.git
+   cd gameshop
+   ```
+
+2. **نصب وابستگی‌ها**
+
+   ```bash
+   npm install
+   ```
+
+3. **دریافت کلید API**
+   - در سایت [RAWG](https://rawg.io/) ثبت‌نام کنید
+   - به بخش API بروید
+   - کلید API خود را دریافت کنید
+   - کلید را در فایل `gamesApi.ts` قرار دهید
+
+4. **اجرای پروژه**
+
+   ```bash
+   npm run dev
+   ```
+
+## 📁 ساختار پروژه
+
+```
+src/
+├── app/
+│   └── store.ts                 # پیکربندی Redux store
+├── components/
+│   ├── common/                  # کامپوننت‌های مشترک
+│   │   ├── ErrorAlert.tsx
+│   │   ├── LoadingSkeleton.tsx
+│   │   └── Pagination.tsx
+│   ├── games/                   # کامپوننت‌های مرتبط با بازی
+│   │   ├── GameCard.tsx
+│   │   └── GameFilters.tsx
+│   └── layout/                  # کامپوننت‌های layout
+│       ├── Header.tsx
+│       ├── Footer.tsx
+│       └── Layout.tsx
+├── features/
+│   └── games/
+│       ├── gamesApi.ts          # API calls با RTK Query
+│       └── gamesSlice.ts        # Redux slice برای فیلترها
+├── hooks/
+│   └── reduxHooks.ts            # هوک‌های سفارشی Redux
+├── pages/
+│   ├── HomePage.tsx             # صفحه اصلی
+│   ├── ProductsPage.tsx         # صفحه لیست محصولات
+│   └── GameDetailPage.tsx       # صفحه جزئیات بازی
+├── routes/
+│   └── AppRouter.tsx            # تنظیمات مسیریابی
+├── types/
+│   └── index.ts                 # تایپ‌های TypeScript
+├── App.tsx
+└── main.tsx
 ```
 
-You can also install [eslint-plugin-react-x](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-dom) for React-specific lint rules:
+## 🎯 نحوه استفاده
 
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
+### صفحه اصلی
 
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
-```
+- مشاهده بازی‌های محبوب و جدید
+- کلیک روی هر بازی برای مشاهده جزئیات
+- استفاده از دکمه "مشاهده همه" برای دیدن لیست کامل
+
+### صفحه محصولات
+
+- استفاده از نوار جستجو برای پیدا کردن بازی خاص
+- انتخاب فیلترهای مختلف از پنل کناری
+- تغییر حالت نمایش بین گرید و لیست
+- مرتب‌سازی بازی‌ها بر اساس معیارهای مختلف
+- استفاده از صفحه‌بندی برای مشاهده بازی‌های بیشتر
+
+### صفحه جزئیات
+
+- مشاهده اطلاعات کامل بازی
+- تماشای ویدیوها و تصاویر
+- بررسی سیستم مورد نیاز
+- مشاهده بازی‌های مشابه
+- افزودن به علاقه‌مندی‌ها
+
+## 🌐 API Reference
+
+این پروژه از RAWG API استفاده می‌کند. برخی از endpointهای استفاده شده:
+
+- `GET /games` - دریافت لیست بازی‌ها
+- `GET /games/{id}` - دریافت جزئیات یک بازی
+- `GET /games/{id}/screenshots` - دریافت اسکرین‌شات‌ها
+- `GET /games/{id}/movies` - دریافت ویدیوها
+- `GET /games/{id}/game-series` - دریافت بازی‌های مشابه
+- `GET /genres` - دریافت لیست ژانرها
+- `GET /platforms` - دریافت لیست پلتفرم‌ها
+- `GET /tags` - دریافت لیست تگ‌ها
+
+## 📝 نکات توسعه
+
+### راست‌چین کردن
+
+پروژه به صورت کامل راست‌چین شده و از زبان فارسی پشتیبانی می‌کند. برای این کار از:
+
+- `direction: 'rtl'` در تم MUI
+- CacheProvider با rtlPlugin
+- فونت‌های فارسی (Vazir, IRANSans)
+
+### مدیریت خطا
+
+- استفاده از ErrorBoundary
+- نمایش خطاهای API با کامپوننت اختصاصی
+- قابلیت تلاش مجدد برای درخواست‌های ناموفق
+
+### بهینه‌سازی
+
+- کش خودکار با RTK Query
+- Debounce در جستجو
+- Lazy loading برای تصاویر
+- اسکلتون لودینگ برای تجربه کاربری بهتر
+
+## 🤝 مشارکت
+
+اگر می‌خواهید در این پروژه مشارکت کنید، لطفاً یک Issue باز کنید یا Pull Request ارسال کنید.
+
+## 📄 لایسنس
+
+این پروژه تحت لایسنس MIT منتشر شده است.
