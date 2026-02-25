@@ -3,7 +3,7 @@ import {
   AccessTime as AccessTimeIcon,
   Language as LanguageIcon,
   Reddit as RedditIcon,
-  ArrowBack as ArrowBackIcon,
+  ArrowForward as ArrowForwardIcon,
   ShoppingCart as CartIcon,
   Favorite as FavoriteIcon,
   FavoriteBorder as FavoriteBorderIcon,
@@ -92,7 +92,6 @@ const GameDetailPage: React.FC = () => {
 
   const { data: similarGames, isLoading: similarLoading } =
     useGetSimilarGamesQuery({ id: gameId }, { skip: !gameId });
-  console.log(similarGames);
 
   const { data: screenShots } = useGetGameScreenshotsQuery(gameId, {
     skip: !gameId,
@@ -117,7 +116,7 @@ const GameDetailPage: React.FC = () => {
           onRetry={refetchGame}
         />
         <Button
-          startIcon={<ArrowBackIcon />}
+          startIcon={<ArrowForwardIcon />}
           onClick={() => navigate(-1)}
           sx={{ mt: 2 }}
         >
@@ -180,7 +179,7 @@ const GameDetailPage: React.FC = () => {
 
       {/* دکمه بازگشت */}
       <Button
-        startIcon={<ArrowBackIcon />}
+        startIcon={<ArrowForwardIcon />}
         onClick={() => navigate(-1)}
         sx={{ mb: 3 }}
         variant="text"
@@ -228,7 +227,7 @@ const GameDetailPage: React.FC = () => {
               <Box display="flex" gap={1}>
                 <Tooltip
                   title={
-                    isFavorite ? "افزودن به علاقمندی ها" : "حذف از علاقمندی ها"
+                    !isFavorite ? "افزودن به علاقمندی ها" : "حذف از علاقمندی ها"
                   }
                 >
                   <IconButton
@@ -258,8 +257,8 @@ const GameDetailPage: React.FC = () => {
             >
               <Box display="flex" alignItems="center">
                 <Rating
-                  value={game?.rating ? game.rating / 2 : 0}
-                  precision={0.5}
+                  value={game?.rating ? game.rating : 0}
+                  precision={0.1}
                   readOnly
                   size={isMobile ? "medium" : "large"}
                 />

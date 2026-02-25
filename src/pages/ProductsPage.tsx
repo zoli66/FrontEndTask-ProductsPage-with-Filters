@@ -3,7 +3,6 @@ import {
   FilterList as FilterIcon,
   ViewModule as GridViewIcon,
   ViewList as ListViewIcon,
-  Close as CloseIcon,
 } from "@mui/icons-material";
 import {
   Badge,
@@ -33,11 +32,7 @@ import {
 // import MenuItem from "@mui/material/MenuItem";
 import { useAppDispatch, useAppSselector } from "../hooks/reduxHooks";
 import { useEffect, useState } from "react";
-import {
-  useGetGamesQuery,
-  useGetGenresQuery,
-  useGetPlatformsQuery,
-} from "../features/games/gamesApi";
+import { useGetGamesQuery } from "../features/games/gamesApi";
 import {
   setCurrentPage,
   setOrdering,
@@ -49,6 +44,7 @@ import ErrorAlert from "../components/common/ErrorAlert";
 import LoadingSkeleton from "../components/common/LoadingSkeleton";
 import GameCard from "../components/games/GameCard";
 import Pagination from "../components/common/Pagination";
+import type { GamesQueryParams } from "../types";
 
 const ProductsPage: React.FC = () => {
   const theme = useTheme();
@@ -72,7 +68,7 @@ const ProductsPage: React.FC = () => {
 
   // ساخت پارامترهای فیلتر
   const getFilterParams = () => {
-    const params: any = {
+    const params: GamesQueryParams = {
       page: currentPage,
       ordering,
     };

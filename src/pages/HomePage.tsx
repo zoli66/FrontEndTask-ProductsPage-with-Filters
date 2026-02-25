@@ -89,7 +89,7 @@ const HomePage: React.FC = () => {
           mb: 6,
           py: { xs: 6, md: 10 },
           borderRadius: 0,
-          backgroundImage: "linear-gradient(135deg, #667eea 0%, #764ba2 100%",
+          backgroundImage: "linear-gradient(135deg, #667eea 0%, #a2d4d4 100%)",
         }}
       >
         <Container maxWidth="lg">
@@ -398,7 +398,7 @@ const HomePage: React.FC = () => {
       {/* بخش عضویت */}
       <Paper
         sx={{
-          backgroundColor: "secondary.main",
+          backgroundColor: "rgb(104, 202, 181)",
           color: "white",
           py: 6,
           borderRadius: 0,

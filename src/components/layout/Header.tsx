@@ -2,14 +2,7 @@ import {
   Menu as MenuIcon,
   Search as SearchIcon,
   ShoppingCart as CartIcon,
-  Favorite as FavoriteIcon,
-  Person as PersonIcon,
-  Home as HomeIcon,
-  SportsEsports as GamesIcon,
-  Info as InfoIcon,
-  ContactMail as ContactIcon,
   Close as CloseIcon,
-  Padding,
 } from "@mui/icons-material";
 import {
   alpha,
@@ -98,7 +91,7 @@ const Header: React.FC = () => {
   };
 
   return (
-    <AppBar position="sticky" color="default" elevation={1}>
+    <AppBar position="sticky" color="primary" elevation={1}>
       <Container maxWidth="xl">
         <Toolbar disableGutters sx={{ justifyContent: "space-between" }}>
           {/* لوگو */}
@@ -107,7 +100,7 @@ const Header: React.FC = () => {
             component="div"
             sx={{
               fontWeight: 700,
-              color: "primary.main",
+              color: "white",
               cursor: "pointer",
               display: "flex",
               alignItems: "center",

@@ -3,7 +3,6 @@ import {
   ExpandMore as ExpandMoreIcon,
   ExpandLess as ExpandLessIcon,
   Clear as ClearIcon,
-  DateRange as DateRangeIcon,
 } from "@mui/icons-material";
 import { LocalizationProvider } from "@mui/x-date-pickers/LocalizationProvider";
 import { useAppDispatch, useAppSselector } from "../../hooks/reduxHooks";
@@ -41,6 +40,7 @@ import {
   Typography,
 } from "@mui/material";
 import { AdapterDateFns } from "@mui/x-date-pickers/AdapterDateFns";
+import { AdapterDateFnsJalali } from "@mui/x-date-pickers/AdapterDateFnsJalali";
 import { DatePicker } from "@mui/x-date-pickers";
 
 interface GameFiltersProps {
@@ -224,19 +224,19 @@ const GameFilters: React.FC<GameFiltersProps> = ({ onClose }) => {
             <Typography variant="subtitle2" gutterBottom>
               تاریخ انتشار
             </Typography>
-            <LocalizationProvider dateAdapter={AdapterDateFns}>
+            <LocalizationProvider dateAdapter={AdapterDateFnsJalali}>
               <Stack spacing={2}>
                 <DatePicker
                   label="از تاریخ"
                   value={
                     localDateRange.start ? new Date(localDateRange.start) : null
                   }
-                  onChange={(date) =>
+                  onChange={(date) => {
                     setLocalDateRange({
                       ...localDateRange,
                       start: date?.toISOString().split("T")[0] || null,
-                    })
-                  }
+                    });
+                  }}
                   slotProps={{ textField: { size: "small", fullWidth: true } }}
                 />
                 <DatePicker
@@ -244,12 +244,12 @@ const GameFilters: React.FC<GameFiltersProps> = ({ onClose }) => {
                   value={
                     localDateRange.end ? new Date(localDateRange.end) : null
                   }
-                  onChange={(date) =>
+                  onChange={(date) => {
                     setLocalDateRange({
                       ...localDateRange,
-                      end: date?.toISOString().split("T")[1] || null,
-                    })
-                  }
+                      end: date?.toISOString().split("T")[0] || null,
+                    });
+                  }}
                   slotProps={{ textField: { size: "small", fullWidth: true } }}
                 />
                 <Box display="flex" gap={1}>

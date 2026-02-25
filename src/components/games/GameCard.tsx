@@ -68,8 +68,8 @@ const GameCard: React.FC<GameCardProps> = ({
               <Box display="flex" alignItems="center" gap={2} mt={1}>
                 <Box display="flex" alignItems="center">
                   <Rating
-                    value={game.rating / 2}
-                    precision={0.5}
+                    value={game.rating}
+                    precision={0.1}
                     readOnly
                     size="small"
                   />
